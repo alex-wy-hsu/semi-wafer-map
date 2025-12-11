@@ -1,194 +1,205 @@
 <!--
-SYNC IMPACT REPORT
+同步影響報告 (SYNC IMPACT REPORT)
 ==================
-Version Change: INITIAL → 1.0.0
-Modified Principles: N/A (Initial creation)
-Added Sections:
-  - Core Principles (5 principles)
-  - WPF & Performance Standards
-  - Development Workflow & Quality Gates
-  - Governance
-Templates Status:
-  ✅ plan-template.md - Constitution Check section aligned
-  ✅ spec-template.md - User Scenarios & Testing requirements aligned
-  ✅ tasks-template.md - Task categorization reflects quality/testing/UX principles
-Follow-up TODOs: None
-Rationale for version 1.0.0: Initial constitution establishing foundational governance
-  for semi-wafer-map WPF control project.
+版本變更: 1.0.0 → 1.1.0
+修改的原則: 無 (保持原有五大原則)
+新增章節:
+  - 語言與文件化要求 (Language & Documentation Requirements)
+移除章節: 無
+範本狀態:
+  ✅ plan-template.md - 憲章檢查章節已對齊
+  ✅ spec-template.md - 使用者情境與測試要求已對齊
+  ✅ tasks-template.md - 任務分類反映品質/測試/使用者體驗原則
+  ✅ README.md - 已更新繁體中文專案說明與憲章連結
+後續待辦事項:
+  - 驗證所有未來建立的規範文件均使用繁體中文撰寫
+  - 監控團隊遵循繁體中文文件化要求的情況
+版本 1.1.0 理由: MINOR 版本升級 - 新增語言與文件化治理要求，要求所有規範、
+  計劃與使用者導向文件必須使用繁體中文（zh-TW）撰寫。此為治理擴展，
+  不影響現有技術原則的向後相容性。
 -->
 
-# Semi-Wafer-Map Constitution
+# Semi-Wafer-Map 專案憲章
 
-## Core Principles
+## 語言與文件化要求
 
-### I. Code Quality & Maintainability (NON-NEGOTIABLE)
-**All code MUST be:**
-- Self-documenting with clear naming conventions (PascalCase for public members, 
-  camelCase for private/local, descriptive names over brevity)
-- Covered by XML documentation comments for all public APIs
-- Free of compiler warnings and code analysis violations (treat warnings as errors)
-- Adherent to SOLID principles: Single responsibility, dependency injection preferred
-- Reviewed for code smells before commit: no magic numbers, no deep nesting (max 3 levels),
-  no methods exceeding 50 lines without compelling justification
+**文件語言標準 (不可妥協):**
+- 所有規範文件 (specifications) **必須**以繁體中文（zh-TW）撰寫
+- 所有計劃文件 (plans) **必須**以繁體中文（zh-TW）撰寫
+- 所有使用者導向文件 (README、使用手冊、API 文件) **必須**以繁體中文（zh-TW）撰寫
+- 程式碼註解與 XML 文件註解**建議**使用繁體中文，但技術術語可保留英文
+- 變數名稱、類別名稱、方法名稱等程式碼識別符**必須**使用英文
 
-**Rationale**: WPF controls are often reused and extended. Poor quality code creates 
-technical debt that compounds rapidly in UI frameworks where visual bugs are costly 
-to debug.
+**理由**: 本專案服務繁體中文使用者群體，使用母語撰寫規範與文件可確保需求理解準確性，
+降低溝通成本，並提升團隊協作效率。程式碼識別符維持英文以符合國際慣例與跨語系相容性。
 
-### II. Test-First Development (NON-NEGOTIABLE)
-**Testing discipline MUST follow:**
-- Unit tests written BEFORE implementation (Red-Green-Refactor cycle)
-- Minimum 80% code coverage for business logic and ViewModel layers
-- UI automation tests for critical user interaction paths using FlaUI or similar
-- Visual regression tests for rendering changes (screenshot comparisons where applicable)
-- Performance benchmarks for rendering-heavy operations (see Principle V)
-- All tests MUST pass before any PR can be merged
+## 核心原則
 
-**Test categories required:**
-- Unit: ViewModel logic, data transformations, business rules
-- Integration: Data binding contracts, command execution flows
-- UI: User interaction sequences, navigation, visual states
-- Performance: Rendering frame rates, memory usage under load
+### I. 程式碼品質與可維護性 (不可妥協)
+**所有程式碼必須:**
+- 具備自我說明性，採用清晰的命名慣例（公開成員使用 PascalCase，私有/區域變數使用 camelCase，
+  優先選擇描述性名稱而非簡潔性）
+- 所有公開 API 必須包含 XML 文件註解
+- 無編譯器警告與程式碼分析違規（將警告視為錯誤）
+- 遵循 SOLID 原則：單一職責原則、優先使用依賴注入
+- 提交前檢視程式碼異味：禁止魔術數字、禁止深層巢狀（最多 3 層）、
+  方法不得超過 50 行（除非有充分理由）
 
-**Rationale**: WPF's binding and event-driven nature makes untested code fragile. 
-Test-first ensures contracts are defined before complexity is introduced, catching 
-binding errors and UI regressions early.
+**理由**: WPF 控制項經常被重複使用與擴展。低品質程式碼會累積技術債，
+在 UI 框架中視覺錯誤的除錯成本極高，因此品質問題會快速複合。
 
-### III. User Experience Consistency
-**All UI elements MUST:**
-- Follow Microsoft Fluent Design principles for WPF where applicable
-- Support both light and dark themes via resource dictionaries
-- Implement keyboard navigation with logical tab ordering
-- Provide accessible names and automation IDs for screen readers (AutomationProperties)
-- Display loading states for operations exceeding 200ms
-- Show clear error messages with actionable guidance (no generic "Error occurred")
-- Maintain consistent spacing, typography, and color usage per design system
+### II. 測試先行開發 (不可妥協)
+**測試紀律必須遵循:**
+- 在實作前撰寫單元測試（Red-Green-Refactor 循環）
+- 業務邏輯與 ViewModel 層至少 80% 程式碼覆蓋率
+- 使用 FlaUI 或類似工具對關鍵使用者互動路徑進行 UI 自動化測試
+- 對渲染變更進行視覺回歸測試（適用時進行螢幕截圖比對）
+- 對渲染密集操作進行效能基準測試（參見原則 V）
+- 所有測試必須通過才能合併 PR
 
-**Interaction requirements:**
-- Hover feedback within 16ms (one frame at 60fps)
-- Click/touch targets minimum 44x44 pixels
-- Zoom/pan gestures smooth at 60fps minimum
-- No UI blocking operations (use async/await, background workers)
+**必要的測試類別:**
+- 單元測試: ViewModel 邏輯、資料轉換、業務規則
+- 整合測試: 資料繫結契約、命令執行流程
+- UI 測試: 使用者互動序列、導航、視覺狀態
+- 效能測試: 渲染幀率、負載下的記憶體使用
 
-**Rationale**: Wafer map visualization is data-intensive and user-critical. Inconsistent 
-UX erodes trust in the tool's accuracy and creates training overhead for operators.
+**理由**: WPF 的繫結與事件驅動特性使未測試的程式碼變得脆弱。
+測試先行確保在引入複雜性前先定義契約，能及早捕獲繫結錯誤與 UI 退化問題。
 
-### IV. Performance & Responsiveness (NON-NEGOTIABLE)
-**Performance gates MUST be met:**
-- Initial control load: <300ms for typical dataset (1000 data points)
-- Render frame rate: ≥60fps during pan/zoom operations
-- Memory usage: <100MB for dataset up to 10,000 wafer sites
-- No UI thread blocking: All I/O and heavy computation on background threads
-- Virtualization MUST be used for large collections (VirtualizingStackPanel, etc.)
-- Profiling required for any rendering code changes (use Visual Studio Profiler)
+### III. 使用者體驗一致性
+**所有 UI 元素必須:**
+- 在適用情況下遵循 Microsoft Fluent Design 設計原則（WPF 版本）
+- 透過資源字典支援淺色與深色主題
+- 實作具邏輯順序的鍵盤導航
+- 為螢幕閱讀器提供可存取名稱與自動化 ID（AutomationProperties）
+- 對超過 200ms 的操作顯示載入狀態
+- 顯示清晰的錯誤訊息並提供可操作的指引（禁止使用通用的「發生錯誤」訊息）
+- 依照設計系統維持一致的間距、字體與色彩使用
 
-**Optimization priorities:**
-1. Rendering pipeline efficiency (minimize layout passes, use cached brushes)
-2. Data structure selection (spatial indexing for wafer site lookup)
-3. Event handler overhead (debounce high-frequency events like MouseMove)
-4. Dependency property change notifications (batch updates where possible)
+**互動要求:**
+- 滑鼠懸停回饋時間 16ms 內（60fps 時為一幀）
+- 點擊/觸控目標最小尺寸 44x44 像素
+- 縮放/平移手勢至少 60fps 流暢度
+- 禁止 UI 阻塞操作（使用 async/await、背景工作執行緒）
 
-**Rationale**: Semiconductor manufacturing requires real-time feedback on wafer defects. 
-Laggy visualizations delay critical decisions and reduce operator productivity.
+**理由**: 晶圓圖視覺化屬於資料密集且對使用者至關重要的功能。不一致的使用者體驗
+會侵蝕使用者對工具準確性的信任，並增加操作人員的培訓負擔。
 
-### V. WPF Best Practices & Patterns
-**Architecture MUST follow:**
-- MVVM pattern: strict separation of View, ViewModel, Model
-- No code-behind logic beyond view initialization and UI-specific event wiring
-- Commands for all user actions (ICommand implementations)
-- Dependency Injection for ViewModels and services (use DI container like Microsoft.Extensions.DependencyInjection)
-- Attached behaviors for reusable UI interactions (avoid duplication in code-behind)
+### IV. 效能與回應性 (不可妥協)
+**效能門檻必須達成:**
+- 初始控制項載入時間：典型資料集（1000 個資料點）< 300ms
+- 渲染幀率：平移/縮放操作時 ≥ 60fps
+- 記憶體使用：最多 10,000 個晶圓站點的資料集 < 100MB
+- 禁止 UI 執行緒阻塞：所有 I/O 與繁重運算必須在背景執行緒執行
+- 大型集合必須使用虛擬化技術（VirtualizingStackPanel 等）
+- 任何渲染程式碼變更都必須進行效能分析（使用 Visual Studio Profiler）
 
-**Data binding requirements:**
-- OneWay bindings for read-only data (performance optimization)
-- UpdateSourceTrigger explicit where default (LostFocus) is insufficient
-- INotifyPropertyChanged implementation via helper (e.g., CallerMemberName attribute)
-- Validation rules for user input with IDataErrorInfo or ValidationRules
+**最佳化優先順序:**
+1. 渲染管線效率（最小化版面配置次數、使用快取的筆刷）
+2. 資料結構選擇（晶圓站點查詢的空間索引）
+3. 事件處理器開銷（對高頻率事件如 MouseMove 進行防抖）
+4. 相依屬性變更通知（盡可能批次更新）
 
-**Resource management:**
-- Dispose IDisposable resources (event subscriptions, timers, COM interop)
-- Weak event patterns for long-lived event sources
-- Static resource dictionaries shared across control instances
-- Freezable resources frozen where possible (Brushes, Transforms)
+**理由**: 半導體製造需要對晶圓缺陷進行即時回饋。延遲的視覺化會延誤關鍵決策，
+降低操作人員的生產力。
 
-**Rationale**: WPF's flexibility allows poor patterns to proliferate. Enforcing MVVM 
-and explicit patterns prevents architecture drift and ensures testability.
+### V. WPF 最佳實踐與模式
+**架構必須遵循:**
+- MVVM 模式：嚴格分離 View、ViewModel、Model
+- Code-behind 不得包含業務邏輯，僅限視圖初始化與 UI 特定事件連接
+- 所有使用者操作使用 Command（ICommand 實作）
+- ViewModel 與服務使用依賴注入（使用 DI 容器如 Microsoft.Extensions.DependencyInjection）
+- 可重複使用的 UI 互動使用 Attached Behavior（避免 code-behind 重複）
 
-## WPF & Performance Standards
+**資料繫結要求:**
+- 唯讀資料使用 OneWay 繫結（效能最佳化）
+- 在預設值（LostFocus）不足時明確指定 UpdateSourceTrigger
+- 透過輔助方法實作 INotifyPropertyChanged（例如使用 CallerMemberName 屬性）
+- 使用者輸入必須包含驗證規則（使用 IDataErrorInfo 或 ValidationRules）
 
-**Technology Stack:**
-- Target Framework: .NET 6.0 or later (for performance improvements and C# 10+ features)
-- UI Framework: WPF (Windows Presentation Foundation)
-- Testing: xUnit or NUnit for unit tests, FlaUI for UI automation
-- Performance: BenchmarkDotNet for micro-benchmarks, Visual Studio Profiler for rendering
+**資源管理:**
+- 釋放 IDisposable 資源（事件訂閱、計時器、COM Interop）
+- 對長期存在的事件來源使用弱事件模式
+- 控制項實例間共用靜態資源字典
+- 盡可能凍結 Freezable 資源（Brushes、Transforms）
 
-**Control Packaging:**
-- User control MUST be distributed as NuGet package
-- Semantic versioning (MAJOR.MINOR.PATCH) required
-- Sample application included demonstrating all features
-- Documentation site generated from XML comments (DocFX or similar)
+**理由**: WPF 的靈活性容易導致不良模式擴散。強制執行 MVVM 與明確模式
+可防止架構偏移並確保可測試性。
 
-**Performance Monitoring:**
-- Automated performance regression tests in CI/CD pipeline
-- Rendering frame rate telemetry in debug builds (via Diagnostics.Stopwatch)
-- Memory leak detection via heap snapshots in long-running test scenarios
+## WPF 與效能標準
 
-## Development Workflow & Quality Gates
+**技術堆疊:**
+- 目標框架：.NET 6.0 或更高版本（以獲得效能改善與 C# 10+ 特性）
+- UI 框架：WPF (Windows Presentation Foundation)
+- 測試：xUnit 或 NUnit 進行單元測試、FlaUI 進行 UI 自動化
+- 效能：BenchmarkDotNet 進行微基準測試、Visual Studio Profiler 進行渲染分析
 
-**Pre-Commit Gates:**
-1. Code compiles with zero warnings (TreatWarningsAsErrors enabled)
-2. All unit tests pass locally
-3. Code analysis rules satisfied (StyleCop, Roslyn analyzers)
-4. Formatting consistent (EditorConfig enforced via .editorconfig file)
+**控制項封裝:**
+- 使用者控制項必須以 NuGet 套件形式發布
+- 必須採用語意化版本控制（MAJOR.MINOR.PATCH）
+- 包含展示所有功能的範例應用程式
+- 從 XML 註解生成文件網站（使用 DocFX 或類似工具）
 
-**Pull Request Requirements:**
-1. Peer review by at least one team member
-2. CI build passes (compile + test + analysis)
-3. Code coverage maintained or improved (no decrease >2%)
-4. Performance benchmarks show no regression >5% without justification
-5. Documentation updated for public API changes
-6. Changelog entry added (keep-a-changelog format)
+**效能監控:**
+- CI/CD 管線中的自動化效能退化測試
+- 除錯組建中的渲染幀率遙測（透過 Diagnostics.Stopwatch）
+- 透過長期執行測試情境中的堆積快照進行記憶體洩漏偵測
 
-**Branching Strategy:**
-- `main` branch is stable and release-ready
-- Feature branches: `feature/<issue-number>-<short-description>`
-- Bugfix branches: `bugfix/<issue-number>-<short-description>`
-- Release branches: `release/<version>` for final stabilization
+## 開發工作流程與品質門檻
 
-**Review Focus Areas:**
-- Adherence to Core Principles (I-V)
-- Test coverage and quality
-- Performance impact (require profiler data for rendering changes)
-- Accessibility compliance (test with screen reader)
-- Breaking changes clearly documented and justified
+**提交前門檻:**
+1. 程式碼編譯零警告（啟用 TreatWarningsAsErrors）
+2. 所有單元測試在本機通過
+3. 滿足程式碼分析規則（StyleCop、Roslyn 分析器）
+4. 格式一致（透過 .editorconfig 檔案強制執行 EditorConfig）
 
-## Governance
+**Pull Request 要求:**
+1. 至少一位團隊成員進行同儕審查
+2. CI 組建通過（編譯 + 測試 + 分析）
+3. 程式碼覆蓋率維持或改善（下降不得超過 2%）
+4. 效能基準測試顯示無退化 >5%（除非有合理說明）
+5. 公開 API 變更時更新文件
+6. 新增變更日誌條目（keep-a-changelog 格式）
 
-**Constitution Authority:**
-This constitution supersedes all other development practices and coding standards. 
-Any conflict between this document and other guidelines MUST be resolved in favor 
-of the constitution.
+**分支策略:**
+- `main` 分支穩定且可發布
+- 功能分支：`feature/<issue-編號>-<簡短描述>`
+- 錯誤修復分支：`bugfix/<issue-編號>-<簡短描述>`
+- 發布分支：`release/<版本>` 用於最終穩定化
 
-**Amendment Process:**
-1. Propose amendment via issue with rationale and impact analysis
-2. Team discussion and approval (simple majority)
-3. Update constitution with version bump following semantic versioning:
-   - MAJOR: Backward-incompatible principle removal or redefinition
-   - MINOR: New principle or materially expanded section
-   - PATCH: Clarifications, wording improvements, typo fixes
-4. Communicate changes to all contributors
-5. Update dependent templates and documentation within 1 week
+**審查重點領域:**
+- 遵循核心原則（I-V）
+- 測試覆蓋率與品質
+- 效能影響（渲染變更需要提供分析器資料）
+- 無障礙性合規（使用螢幕閱讀器測試）
+- 破壞性變更需清楚記錄與說明理由
 
-**Compliance Review:**
-- All PRs MUST pass automated compliance checks (linting, testing, coverage)
-- Monthly architecture review to assess adherence to principles
-- Violations require documented justification or remediation plan
-- Technical debt introduced MUST be tracked in issues with remediation timeline
+## 治理
 
-**Versioning Policy:**
-- Public API follows semantic versioning strictly
-- Breaking changes allowed only in MAJOR version bumps
-- Deprecation warnings required one MINOR version before removal
-- Migration guides MUST accompany breaking changes
+**憲章權威:**
+本憲章優先於所有其他開發實踐與編碼標準。本文件與其他指引之間的任何衝突，
+必須以憲章為準。
 
-**Version**: 1.0.0 | **Ratified**: 2025-12-11 | **Last Amended**: 2025-12-11
+**修訂流程:**
+1. 透過 issue 提出修訂建議，包含理由與影響分析
+2. 團隊討論與批准（簡單多數決）
+3. 更新憲章並依語意化版本控制進行版本升級：
+   - MAJOR（主版本）：向後不相容的原則移除或重新定義
+   - MINOR（次版本）：新增原則或實質擴充章節
+   - PATCH（修訂版本）：釐清說明、措辭改善、錯字修正
+4. 向所有貢獻者溝通變更
+5. 在 1 週內更新相依的範本與文件
+
+**合規審查:**
+- 所有 PR 必須通過自動化合規檢查（linting、測試、覆蓋率）
+- 每月進行架構審查以評估原則遵循情況
+- 違規需提供書面說明或補救計劃
+- 引入的技術債必須在 issue 中追蹤並包含補救時程
+
+**版本控制政策:**
+- 公開 API 嚴格遵循語意化版本控制
+- 破壞性變更僅允許在 MAJOR 版本升級時進行
+- 移除前一個 MINOR 版本必須包含棄用警告
+- 破壞性變更必須附帶遷移指南
+
+**版本**: 1.1.0 | **批准日期**: 2025-12-11 | **最後修訂**: 2025-12-11
